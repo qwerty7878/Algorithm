@@ -1,2 +1,9 @@
 def solution(nums):
-    return min(len(nums) // 2, len(set(nums)))
+    answer = 0
+    s = set(nums)
+    
+    if len(s) > len(nums) // 2:
+        answer = len(nums) // 2
+    else:
+        answer = len(s)
+    return answer
