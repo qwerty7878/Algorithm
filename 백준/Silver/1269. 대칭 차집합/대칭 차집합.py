@@ -1,9 +1,5 @@
-import sys
+n, m = map(int, input().split())
+s1 = set(map(int, input().split()))
+s2 = set(map(int, input().split()))
 
-a,b = map(int,sys.stdin.readline().split())
-arr1 = set(map(int,sys.stdin.readline().split()))
-arr2 = set(map(int,sys.stdin.readline().split()))
-
-aminusb = len(arr1 - arr2)
-bminusb = len(arr2 - arr1)
-print(aminusb + bminusb)
+print(len(s1 - s2) + len(s2 - s1))
