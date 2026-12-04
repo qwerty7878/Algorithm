@@ -1,21 +1,15 @@
 import sys
 from collections import deque
 
-n = int(sys.stdin.readline())
-queue = deque()
+input = sys.stdin.readline
 
-for i in range(n):
-    queue.append(i + 1)
+n = int(input())
+q = deque()
 
-i = 1
-while True:
-    if len(queue) == 1:
-        break
+for num in range(1, n + 1):
+    q.append(num)
 
-    if i % 2 != 0:
-        queue.popleft()
-    elif i % 2 == 0:
-        queue.append(queue.popleft())
-
-    i += 1
-print(queue.pop())
+while len(q) != 1:
+    q.popleft()
+    q.append(q.popleft())
+print(q.pop())
