@@ -1,14 +1,10 @@
-import sys
-input = sys.stdin.readline
-
-n = int(input().strip())
-user = []
-
+n = int(input())
+arr = []
 for _ in range(n):
-    age, name = input().strip().split(' ')
-    user.append([int(age), name])
+    age, name = input().split()
+    arr.append([int(age), name])
 
-user.sort(key= lambda x: x[0])
+arr.sort(key=lambda x: x[0])
 
-for age, name in user:
+for age, name in arr:
     print(age, name)
