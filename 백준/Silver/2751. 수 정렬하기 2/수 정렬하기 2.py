@@ -1,12 +1,11 @@
 import sys
+
 input = sys.stdin.readline
 
-n = int(input().strip())
-numList = []
-
+n = int(input())
+arr = set()
 for _ in range(n):
-    numList.append(int(input().strip()))
+    arr.add(int(input()))
 
-numList = sorted(set(numList))
-for num in numList:
+for num in sorted(arr):
     print(num)
