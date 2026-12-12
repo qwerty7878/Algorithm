@@ -1,19 +1,16 @@
-import math
-import sys
+def calc(num):
+    while not isPrime(num):
+        num += 1
+    return num
 
-def isPrime(n):
-    if n < 2:
+def isPrime(num):
+    if num < 2:
         return False
-    for i in range(2, int(math.sqrt(n)) + 1):
-        if n % i == 0:
+    
+    for div in range(2, int(num ** 0.5) + 1):
+        if num % div == 0:
             return False
     return True
 
-t = int(sys.stdin.readline())
-for i in range(t):
-    n = int(sys.stdin.readline())
-    while True:
-        if isPrime(n):
-            print(n)
-            break
-        n += 1
+for _ in range(int(input())):
+    print(calc(int(input())))
