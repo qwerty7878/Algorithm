@@ -1,13 +1,11 @@
-import math
+def gcm(a, b):
+    if b == 0:
+        return a
+    return gcm(b, a % b)
 
-sona,moma = map(int,input().split())
-sonb,momb = map(int,input().split())
+a, b = map(int, input().split())
+c, d = map(int, input().split())
 
-up = (sona * momb) + (sonb * moma)
-down = moma * momb
-
-divide = math.gcd(up,down)
-if divide != 1 and (up % divide == 0 and down % divide == 0):
-    print(up//divide, down//divide)
-else:
-    print(up,down)
+up = (a * d) + (c * b)
+down = b * d
+print(up // gcm(up, down), down // gcm(up, down))
